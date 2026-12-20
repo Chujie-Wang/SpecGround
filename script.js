@@ -9,6 +9,7 @@ const BENCHMARK_DATA = {
     { name: "GroundingAgent", val: 65.10 },
     { name: "SGREC", val: 65.08 },
     { name: "SpecGround (DINO-T)", val: 64.35, accent: "orange" },
+    { name: "VIRO", val: 62.40 },
     { name: "GroundVLP", val: 62.30 },
     { name: "SpecGround (YOLO)", val: 57.90, accent: "orange" },
     { name: "Red Circle", val: 53.90 },
@@ -20,7 +21,7 @@ const BENCHMARK_DATA = {
     { method: "GroundVLP", vals: ["59.1", "69.2", "48.7", "61.8", "70.6", "51.0", "69.1", "69.0", "62.3"] },
     { method: "GroundingAgent", vals: ["67.1", "73.3", "60.1", "62.4", "67.6", "53.8", "67.9", "68.8", "65.1"] },
     { method: "NAVER", vals: ["--", "70.1", "--", "--", "64.1", "--", "--", "69.5", "--"] },
-    { method: "VIRO", vals: ["--", "71.9", "--", "--", "63.3", "--", "--", "66.3", "--"] },
+    { method: "VIRO", vals: ["68.1", "71.9", "60.8", "56.5", "63.3", "46.2", "66.0", "66.3", "62.4"] },
     { method: "SGREC", vals: ["66.78", "71.38", "64.14", "57.17", "61.49", "53.43", "73.28", "72.97", "65.08"] },
     { method: "Rex-Omni (Direct)", vals: ["87.69", "89.48", "83.83", "80.37", "85.12", "72.94", "83.66", "84.07", "83.40"], divider: true },
     { method: "SpecGround (Rex)", vals: ["89.07", "89.94", "84.34", "80.96", "85.96", "73.25", "85.80", "86.04", "84.42"], highlight: true },
@@ -313,7 +314,7 @@ function renderBenchmarkPanel() {
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
-          <p class="table-note">Avg. is the unweighted mean over all eight splits ("--" denotes splits or eight-split averages not evaluated in the original paper; VIRO reports inclusive accuracy). On the three splits evaluated by NAVER and VIRO (RC testA, RC+ testA, RCg test), SpecGround (DINO-T) averages <strong>68.09%</strong>, ahead of both NAVER (67.9%) and VIRO (67.2%).</p>
+          <p class="table-note">Avg. is the unweighted mean over all eight splits ("--" denotes splits or eight-split averages not evaluated in the original paper; VIRO reports GroundingDINO inclusive accuracy). With lightweight GroundingDINO-T, SpecGround averages <strong>64.35%</strong> across all eight splits (outperforming VIRO's 62.4% on 6/8 splits) and <strong>68.09%</strong> on the three splits evaluated by NAVER (67.9%).</p>
         </div>
       </div>
     `;
