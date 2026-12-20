@@ -1,0 +1,7 @@
+httpx
+networkx
+numpy
+pillow
+pydantic>=2
+pyyaml
+scipy

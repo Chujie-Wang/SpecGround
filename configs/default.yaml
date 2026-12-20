@@ -1,0 +1,111 @@
+project:
+  seed: 42
+  output_dir: outputs
+
+paths:
+  refcoco_root: ./data/refcoco
+  rex_model: IDEA-Research/Rex-Omni
+  coco_images_root: null
+
+ollama:
+  base_url: http://127.0.0.1:11434
+  model: qwen3.6:35b
+  request_timeout_seconds: 180
+  connect_timeout_seconds: 10
+  keep_alive: 30m
+  stream: false
+  think: false
+  num_ctx: 32768
+  temperature: 0.0
+  top_p: 0.9
+  seed: 42
+  max_retries: 2
+  retry_backoff_seconds: 2
+  structured_outputs: true
+
+qwen_brain:
+  required: true
+  plan_every_query: true
+  decide_every_step: true
+  allow_replan: true
+  max_replans: 2
+  max_plan_tokens: 1600
+  max_action_tokens: 700
+  fallback_mode: error
+  include_spectral_summary: true
+  include_inactive_nodes: false
+  max_nodes_in_prompt: 40
+  max_history_steps: 10
+
+rex:
+  model_path: IDEA-Research/Rex-Omni
+  backend: transformers
+  max_tokens: 2048
+  temperature: 0.0
+  top_p: 0.05
+  top_k: 1
+  repetition_penalty: 1.05
+  device_map: auto
+  use_awq: false
+  backend_kwargs: {}
+
+proposal:
+  bootstrap_mode: query_aware
+  max_categories_per_call: 20
+  merge_iou_threshold: 0.75
+  phrase_match_iou_threshold: 0.30
+  max_nodes: 100
+
+agent:
+  max_steps: 12
+  max_qwen_calls: 16
+  max_rex_calls: 5
+  allow_crop_redetect: true
+  ambiguity_margin: 0.12
+  empty_candidate_retry: 1
+  reject_if_empty: true
+  repeated_action_limit: 2
+
+relations:
+  near_normalized_distance: 0.30
+  overlap_iou_threshold: 0.10
+  inside_ratio_threshold: 0.80
+  horizontal_margin: 0.02
+  vertical_margin: 0.02
+  relation_threshold: 0.5
+
+graph:
+  relation_graph_enabled: true
+  affinity_graph_enabled: true
+  affinity_knn: 5
+  affinity_min_weight: 0.05
+  geometry_weight: 0.30
+  appearance_weight: 0.25
+  state_similarity_weight: 0.35
+  duplicate_weight: 0.10
+  self_tuning_local_scale_k: 3
+  appearance_source: category_fallback
+
+spectral:
+  enabled: true
+  laplacian_type: symmetric_normalized
+  k_eigenvectors: 4
+  zero_eigenvalue_epsilon: 1.0e-6
+  use_for_state_summary: true
+  use_for_ambiguity: true
+  exclude_reference_nodes: true
+  exclude_trivial_eigenvector: true
+
+refcoco:
+  dataset: refcoco
+  split_by: unc
+  split: val
+  max_samples: null
+
+logging:
+  level: INFO
+  save_raw_rex_output: true
+  save_qwen_structured_output: true
+  save_qwen_raw_content_on_error: true
+  save_visualization: true
+

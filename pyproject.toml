@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "specground"
+version = "1.0.0"
+description = "Official implementation of SpecGround."
+requires-python = ">=3.10"
+dependencies = [
+  "httpx",
+  "networkx",
+  "numpy",
+  "pillow",
+  "pydantic>=2",
+  "pyyaml",
+  "scipy",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
