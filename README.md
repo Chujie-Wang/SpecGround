@@ -17,17 +17,21 @@
 
 <p>
   <a href="https://chujie-wang.github.io/SpecGround/">
-    <img src="https://img.shields.io/badge/Project-Page-1f6feb?style=flat-square" alt="Project Page">
+    <img src="https://img.shields.io/badge/Project-Page-1f6feb?style=flat-square&logo=githubpages&logoColor=white" alt="Project Page">
   </a>
   <a href="#citation">
-    <img src="https://img.shields.io/badge/arXiv-Preprint-b31b1b?style=flat-square" alt="arXiv">
+    <img src="https://img.shields.io/badge/arXiv-Preprint-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv">
   </a>
-  <img src="https://img.shields.io/badge/Python-3.10+-3776ab?style=flat-square" alt="Python 3.10+">
+  <img src="https://img.shields.io/badge/Python-3.10+-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
 </p>
 
 <p>
   <a href="#english"><b>English</b></a> &nbsp;|&nbsp; <a href="#简体中文"><b>简体中文</b></a>
 </p>
+
+<br/>
+
+<img src="assets/framework.jpg" width="96%" alt="SpecGround Framework Overview"/>
 
 </div>
 
@@ -35,13 +39,11 @@
 
 <a id="english"></a>
 
-## Overview
-
-Official implementation of **SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling**.
+## 📌 Overview
 
 SpecGround is a training-free referring expression comprehension (REC) framework that formulates visual grounding as a bounded sequence of state transitions over frozen open-vocabulary detectors (`Rex-Omni`, `GroundingDINO-T`, and `YOLO-World`) and a frozen language controller (`Qwen3.6-35B-A3B`). It maintains a directed scene-relation graph, a symmetric candidate-affinity graph, and a normalized Laplacian spectral representation for ambiguity-aware candidate verification and recovery.
 
-## Main Results
+## 📊 Main Results
 
 Top-1 Acc@0.5 (%) on the RefCOCO, RefCOCO+, and RefCOCOg benchmarks (57,457 expressions):
 
@@ -54,7 +56,11 @@ Top-1 Acc@0.5 (%) on the RefCOCO, RefCOCO+, and RefCOCOg benchmarks (57,457 expr
 | YOLO-World | 38.74 | 45.40 | 33.50 | 38.12 | 42.77 | 34.34 | 45.77 | 46.90 | 40.69 |
 | **SpecGround (YOLO)** | **60.93** | **68.53** | **52.52** | **53.44** | **59.71** | **45.76** | **61.29** | **61.00** | **57.90** |
 
-## Repository Structure
+<div align="center">
+  <img src="assets/demo_refcoco_corrections.jpg" width="96%" alt="Qualitative Corrections on RefCOCO Family"/>
+</div>
+
+## 📁 Repository Structure
 
 ```text
 SpecGround/
@@ -84,7 +90,7 @@ SpecGround/
 └── requirements.txt
 ```
 
-## Installation
+## ⚙️ Installation
 
 1. Install dependencies and package:
 
@@ -101,7 +107,7 @@ pip install -e .
 
 If your detector environment and `vLLM` environment use separate Python/CUDA installations, pass them via `DETECTOR_PYTHON` and `SPEC_PYTHON` in `scripts/run_refcoco_detectors.sh`.
 
-## Data Preparation
+## 🗂️ Data Preparation
 
 Download RefCOCO (UNC), RefCOCO+ (UNC), RefCOCOg (UMD), and COCO `train2014` images, then configure the paths in `configs/default.yaml`:
 
@@ -111,7 +117,7 @@ paths:
   coco_images_root: null
 ```
 
-## Usage
+## 🚀 Usage
 
 ### 1. Start the Qwen3.6-35B-A3B Controller
 
@@ -157,7 +163,7 @@ The aggregated outputs are saved to `outputs/runs/refcoco_matrix/matrix_summary.
 
 <a id="citation"></a>
 
-## Citation
+## 📝 Citation
 
 ```bibtex
 @article{wang2026specground,
@@ -172,13 +178,11 @@ The aggregated outputs are saved to `outputs/runs/refcoco_matrix/matrix_summary.
 
 <a id="简体中文"></a>
 
-## 简介
-
-**SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling** 官方开源代码。
+## 📌 简介
 
 SpecGround 是一个免训练的指代表达定位（REC）框架。基于冻结的开放词表检测器（`Rex-Omni`、`GroundingDINO-T`、`YOLO-World`）与冻结的语言控制器（`Qwen3.6-35B-A3B`），SpecGround 将视觉定位建模为受约束的多步状态转移过程，显式维护有向场景关系图、对称候选亲和图与对称归一化拉普拉斯谱嵌入，实现歧义感知的候选验证与目标恢复。
 
-## 主要实验结果
+## 📊 主要实验结果
 
 在 RefCOCO、RefCOCO+ 与 RefCOCOg 全量 8 个划分（共 57,457 条指代表达）上的 Top-1 Acc@0.5（%）：
 
@@ -191,7 +195,7 @@ SpecGround 是一个免训练的指代表达定位（REC）框架。基于冻结
 | YOLO-World | 38.74 | 45.40 | 33.50 | 38.12 | 42.77 | 34.34 | 45.77 | 46.90 | 40.69 |
 | **SpecGround (YOLO)** | **60.93** | **68.53** | **52.52** | **53.44** | **59.71** | **45.76** | **61.29** | **61.00** | **57.90** |
 
-## 目录结构
+## 📁 目录结构
 
 ```text
 SpecGround/
@@ -221,7 +225,7 @@ SpecGround/
 └── requirements.txt
 ```
 
-## 环境安装
+## ⚙️ 环境安装
 
 1. 安装依赖与本包：
 
@@ -238,7 +242,7 @@ pip install -e .
 
 若检测器环境与 `vLLM` 环境使用独立的 Python/CUDA，可在 `scripts/run_refcoco_detectors.sh` 中分别通过 `DETECTOR_PYTHON` 与 `SPEC_PYTHON` 指定。
 
-## 数据准备
+## 🗂️ 数据准备
 
 下载 RefCOCO（UNC）、RefCOCO+（UNC）、RefCOCOg（UMD）标注及 COCO `train2014` 图像，并在 `configs/default.yaml` 中配置本地路径：
 
@@ -248,7 +252,7 @@ paths:
   coco_images_root: null
 ```
 
-## 运行方式
+## 🚀 运行方式
 
 ### 1. 启动 Qwen3.6-35B-A3B 控制器服务
 
