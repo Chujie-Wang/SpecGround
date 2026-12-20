@@ -6,8 +6,6 @@
 const BENCHMARK_DATA = {
   refcocoRank: [
     { name: "SpecGround (Rex)", val: 84.42, winner: true },
-    { name: "NAVER (ICCV 2025)*", val: 67.90 },
-    { name: "VIRO (CVPR 2026)*", val: 67.20 },
     { name: "GroundingAgent", val: 65.10 },
     { name: "SGREC", val: 65.08 },
     { name: "SpecGround (DINO-T)", val: 64.35, accent: "orange" },
@@ -21,8 +19,8 @@ const BENCHMARK_DATA = {
     { method: "Red Circle", vals: ["49.8", "58.6", "39.9", "55.3", "63.9", "45.4", "59.4", "58.9", "53.9"] },
     { method: "GroundVLP", vals: ["59.1", "69.2", "48.7", "61.8", "70.6", "51.0", "69.1", "69.0", "62.3"] },
     { method: "GroundingAgent", vals: ["67.1", "73.3", "60.1", "62.4", "67.6", "53.8", "67.9", "68.8", "65.1"] },
-    { method: "NAVER", vals: ["--", "70.1", "--", "--", "64.1", "--", "--", "69.5", "67.9"] },
-    { method: "VIRO", vals: ["--", "71.9", "--", "--", "63.3", "--", "--", "66.3", "67.2"] },
+    { method: "NAVER", vals: ["--", "70.1", "--", "--", "64.1", "--", "--", "69.5", "--"] },
+    { method: "VIRO", vals: ["--", "71.9", "--", "--", "63.3", "--", "--", "66.3", "--"] },
     { method: "SGREC", vals: ["66.78", "71.38", "64.14", "57.17", "61.49", "53.43", "73.28", "72.97", "65.08"] },
     { method: "Rex-Omni (Direct)", vals: ["87.69", "89.48", "83.83", "80.37", "85.12", "72.94", "83.66", "84.07", "83.40"], divider: true },
     { method: "SpecGround (Rex)", vals: ["89.07", "89.94", "84.34", "80.96", "85.96", "73.25", "85.80", "86.04", "84.42"], highlight: true },
@@ -298,7 +296,7 @@ function renderBenchmarkPanel() {
 
       <div class="split-results">
         <div class="rank-chart">
-          <div class="rank-chart-title">Reported-Split Avg Acc@0.5</div>
+          <div class="rank-chart-title">Full 8-Split Unweighted Avg Acc@0.5</div>
           <div class="rank-grid">${rankBars}</div>
         </div>
         <div>
@@ -315,7 +313,7 @@ function renderBenchmarkPanel() {
               <tbody>${rowsHtml}</tbody>
             </table>
           </div>
-          <p class="table-note">*NAVER (fair open-vocabulary setting) and VIRO (inclusive accuracy) report 3 splits in their original papers; Avg. is the unweighted mean over reported splits.</p>
+          <p class="table-note">Avg. is the unweighted mean over all eight splits ("--" denotes splits or eight-split averages not evaluated in the original paper; VIRO reports inclusive accuracy). On the three splits evaluated by NAVER and VIRO (RC testA, RC+ testA, RCg test), SpecGround (DINO-T) averages <strong>68.09%</strong>, ahead of both NAVER (67.9%) and VIRO (67.2%).</p>
         </div>
       </div>
     `;
