@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling</title>
+  <meta name="description" content="SpecGround is a training-free agentic visual grounding framework combining a directed scene-relation graph, a symmetric candidate-affinity graph, and normalized Laplacian spectral verification." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Floating Glassmorphism Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="header-inner">
+      <a href="#overview" class="brand-mark">SpecGround</a>
+
+      <nav class="site-nav" id="siteNav" aria-label="Primary Navigation">
+        <a href="#overview">Overview</a>
+        <a href="#method">Method</a>
+        <a href="#results">Benchmarks</a>
+        <a href="#refspatial">RefSpatial</a>
+        <a href="#visuals">Visuals</a>
+        <a href="#citation">Citation</a>
+      </nav>
+
+      <div class="header-right">
+        <a href="#results" class="header-cta">Explore results <span aria-hidden="true">&#8600;</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation menu" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="overview">
+      <div class="hero-cinema-bg" aria-hidden="true"></div>
+      <div class="hero-cinema-scrim" aria-hidden="true"></div>
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <h1 class="hero-title">
+          <em>SpecGround</em>
+          <span>Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling</span>
+        </h1>
+
+        <!-- Author & Affiliation Block (for anonymous review hosting, add class="is-hidden" on .author-block and uncomment the anonymous banner below) -->
+        <div class="author-block">
+          <div class="author-row">
+            <span>Chujie Wang<sup>1,*</sup></span>
+            <span>Can Ran<sup>1,*</sup></span>
+            <span>Ruiqi Liu<sup>2</sup></span>
+            <span>Yuxiang Ruan<sup>1</sup></span>
+            <span>Yuhao Pan<sup>3</sup></span>
+          </div>
+          <div class="author-row">
+            <span>Longjun Lu<sup>1</sup></span>
+            <span>Chenfei Wu<sup>1</sup></span>
+            <span>Xi Chen<sup>1,&dagger;</sup></span>
+            <span>Chu He<sup>1,&dagger;</sup></span>
+          </div>
+          <div class="affiliation-row">
+            <span><sup>1</sup>Wuhan University</span>
+            <span class="dot">&middot;</span>
+            <span><sup>2</sup>University of Toronto</span>
+            <span class="dot">&middot;</span>
+            <span><sup>3</sup>The Hong Kong University of Science and Technology</span>
+          </div>
+          <div class="author-notes">
+            <span><sup>*</sup>Equal contribution</span>
+            <span class="dot">&middot;</span>
+            <span><sup>&dagger;</sup>Corresponding authors</span>
+            <span class="dot">&middot;</span>
+            <span>Correspondence: <a href="mailto:chujie@whu.edu.cn">chujie@whu.edu.cn</a></span>
+          </div>
+        </div>
+
+        <!-- Resource Pill Buttons -->
+        <div class="resource-actions">
+          <a href="#citation" class="resource-btn primary">
+            <span class="button-icon">P</span>
+            <span>Paper (Preprint)</span>
+          </a>
+          <a href="#citation" class="resource-btn">
+            <span class="button-icon">C</span>
+            <span>Code (Coming Soon)</span>
+          </a>
+          <a href="#results" class="resource-btn">
+            <span class="button-icon">B</span>
+            <span>Benchmarks</span>
+          </a>
+          <a href="#visuals" class="resource-btn">
+            <span class="button-icon">V</span>
+            <span>Case Gallery</span>
+          </a>
+          <a href="#citation" class="resource-btn">
+            <span class="button-icon">T</span>
+            <span>BibTeX</span>
+          </a>
+        </div>
+
+        <p class="hero-summary">
+          A training-free framework that turns visual grounding into a bounded sequence of validated state transitions—combining a directed scene-relation graph, a symmetric candidate-affinity graph, and normalized Laplacian spectral verification over frozen open-vocabulary detectors.
+        </p>
+
+        <!-- 5-KPI Key Results Strip -->
+        <div class="hero-stats" role="list">
+          <div class="stat-item" role="listitem">
+            <div class="stat-value">84.42<small>%</small></div>
+            <div class="stat-label">RefCOCO-Family Avg (Rex)</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-value">+17.36<small>pp</small></div>
+            <div class="stat-label">YOLO-World Weighted Gain</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-value">+11.09<small>pp</small></div>
+            <div class="stat-label">GroundingDINO-T Gain</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-value">11.57<small>&times;</small></div>
+            <div class="stat-label">Peak Corr / Regr Ratio</div>
+          </div>
+          <div class="stat-item" role="listitem">
+            <div class="stat-value">57,457<small>exprs</small></div>
+            <div class="stat-label">RefCOCO-Family Suite</div>
+          </div>
+        </div>
+
+        <!-- Hero Teaser: Interactive Editorial Paradigm Showcase -->
+        <figure class="figure-card hero-figure">
+          <div class="teaser-bar">
+            <span class="teaser-bar-label">GROUNDING PARADIGMS</span>
+            <div class="teaser-switch" id="heroTeaserSwitch" role="tablist" aria-label="Hero showcase mode">
+              <button class="teaser-pill active" data-hero-view="paradigm" role="tab" aria-selected="true">Paradigm Overview</button>
+              <button class="teaser-pill" data-hero-view="trace" role="tab" aria-selected="false">Live Spectral Trace</button>
+              <button class="teaser-pill" data-hero-view="cases" role="tab" aria-selected="false">Real Corrections</button>
+            </div>
+          </div>
+
+          <!-- View 1: Custom Vector Editorial Paradigm Comparison -->
+          <div class="paradigm-stage" id="heroViewParadigm">
+            <div class="paradigm-top-row">
+              <!-- (a) One-shot -->
+              <div class="p-card p-card-slate">
+                <div class="p-card-head">
+                  <div class="p-title-wrap">
+                    <span class="p-idx">01</span>
+                    <h3>One-Shot Grounding</h3>
+                  </div>
+                  <span class="p-status status-muted">Fragile under composition</span>
+                </div>
+                <div class="p-flow">
+                  <div class="p-node">
+                    <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="4" width="12" height="10" rx="2"/><circle cx="7.5" cy="8.5" r="1.2"/>
+                      <path d="M3 12l3.5-3 3 2.5 2-1.5 3.5 3"/>
+                      <path d="M13 17h7a1.5 1.5 0 0 0 1.5-1.5v-4A1.5 1.5 0 0 0 20 10h-2"/>
+                    </svg>
+                    <span>Image + Query</span>
+                  </div>
+                  <span class="p-arrow" aria-hidden="true">&#8594;</span>
+                  <div class="p-node">
+                    <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+                      <path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>
+                    </svg>
+                    <span>Single Pass</span>
+                  </div>
+                  <span class="p-arrow" aria-hidden="true">&#8594;</span>
+                  <div class="p-node p-node-dashed">
+                    <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="4" y="5" width="16" height="14" rx="2"/>
+                    </svg>
+                    <span>Box</span>
+                  </div>
+                </div>
+                <div class="p-tags">
+                  <span>Implicit reasoning</span>
+                  <span>No state</span>
+                  <span>No recovery</span>
+                </div>
+              </div>
+
+              <!-- (b) Tool-augmented -->
+              <div class="p-card p-card-blue">
+                <div class="p-card-head">
+                  <div class="p-title-wrap">
+                    <span class="p-idx">02</span>
+                    <h3>Tool-Augmented Flat State</h3>
+                  </div>
+                  <span class="p-status status-blue">Ambiguity remains</span>
+                </div>
+                <div class="p-flow">
+                  <div class="p-node">
+                    <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M4 6h16M4 12h16M4 18h16"/>
+                      <circle cx="9" cy="6" r="2" fill="#ffffff"/><circle cx="15" cy="12" r="2" fill="#ffffff"/><circle cx="11" cy="18" r="2" fill="#ffffff"/>
+                    </svg>
+                    <span>Tools</span>
+                  </div>
+                  <span class="p-arrow" aria-hidden="true">&#8594;</span>
+                  <div class="p-node">
+                    <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="4" y="4" width="16" height="16" rx="2.5"/>
+                      <path d="M8 9h8M8 13h8M8 17h5"/>
+                    </svg>
+                    <span>Flat List</span>
+                  </div>
+                  <span class="p-arrow" aria-hidden="true">&#8594;</span>
+                  <div class="p-node p-node-dashed">
+                    <svg class="p-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="3 2">
+                      <rect x="4" y="5" width="16" height="14" rx="2"/>
+                    </svg>
+                    <span>Target</span>
+                  </div>
+                </div>
+                <div class="p-tags">
+                  <span>Iterative calls</span>
+                  <span>Flat candidate list</span>
+                  <span>Competition implicit</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- (c) SpecGround Featured Full-Width Card -->
+            <div class="p-card p-card-ours">
+              <div class="p-card-head">
+                <div class="p-title-wrap">
+                  <span class="p-idx p-idx-ours">03</span>
+                  <h3>SpecGround <span class="p-ours-badge">Ours</span></h3>
+                </div>
+                <span class="p-status status-ours">Explicit &amp; Ambiguity-Aware</span>
+              </div>
+
+              <div class="sg-pipeline">
+                <div class="sg-step">
+                  <div class="sg-step-box">
+                    <svg class="p-icon icon-blue" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+                      <circle cx="8.5" cy="9.5" r="1.4"/>
+                      <path d="M3 16l5-4.5 4 3.5 3-2.5 6 4.5"/>
+                    </svg>
+                    <div class="sg-step-title">Image + Query</div>
+                    <div class="sg-step-sub">Typed Plan <em>P</em></div>
+                  </div>
+                </div>
+
+                <span class="p-arrow sg-arrow" aria-hidden="true">&#8594;</span>
+
+                <!-- Persistent Dual-Graph & Spectral Core -->
+                <div class="sg-core">
+                  <div class="sg-core-label">Persistent Dual-Graph &amp; Spectral State <em>S<sub>t</sub></em></div>
+                  <div class="sg-core-grid">
+                    <div class="sg-module">
+                      <svg class="sg-mini-svg" viewBox="0 0 110 54" fill="none">
+                        <line x1="28" y1="16" x2="78" y2="27" stroke="#2f67c7" stroke-width="1.6"/>
+                        <line x1="28" y1="39" x2="78" y2="27" stroke="#2f67c7" stroke-width="1.6" stroke-dasharray="3 2"/>
+                        <polygon points="73,23 80,27 72,30" fill="#2f67c7"/>
+                        <circle cx="24" cy="16" r="8" fill="#e8f0fc" stroke="#2f67c7" stroke-width="1.6"/>
+                        <circle cx="24" cy="39" r="8" fill="#e8f0fc" stroke="#2f67c7" stroke-width="1.6"/>
+                        <circle cx="84" cy="27" r="9" fill="#2f67c7"/>
+                        <text x="24" y="19" text-anchor="middle" font-size="7" font-weight="700" fill="#1d4fa9">c1</text>
+                        <text x="24" y="42" text-anchor="middle" font-size="7" font-weight="700" fill="#1d4fa9">c2</text>
+                        <text x="84" y="30" text-anchor="middle" font-size="7" font-weight="700" fill="#ffffff">ref</text>
+                      </svg>
+                      <div class="sg-mod-name">Scene Relation <em>G<sub>t</sub><sup>r</sup></em></div>
+                      <div class="sg-mod-desc">Directed predicates</div>
+                    </div>
+
+                    <div class="sg-module">
+                      <svg class="sg-mini-svg" viewBox="0 0 110 54" fill="none">
+                        <line x1="24" y1="20" x2="84" y2="20" stroke="#2f8a64" stroke-width="2.1"/>
+                        <line x1="24" y1="20" x2="54" y2="43" stroke="#2f8a64" stroke-width="1.4" opacity="0.7"/>
+                        <line x1="84" y1="20" x2="54" y2="43" stroke="#2f8a64" stroke-width="1.4" opacity="0.7"/>
+                        <circle cx="24" cy="20" r="8" fill="#e7f5ec" stroke="#2f8a64" stroke-width="1.6"/>
+                        <circle cx="84" cy="20" r="8" fill="#e7f5ec" stroke="#2f8a64" stroke-width="1.6"/>
+                        <circle cx="54" cy="43" r="8" fill="#e7f5ec" stroke="#2f8a64" stroke-width="1.6"/>
+                        <text x="54" y="13" text-anchor="middle" font-size="8" font-weight="700" fill="#2f8a64">W<tspan dy="2" font-size="6">ij</tspan></text>
+                      </svg>
+                      <div class="sg-mod-name">Candidate Affinity <em>G<sub>t</sub><sup>a</sup></em></div>
+                      <div class="sg-mod-desc">Union-<em>k</em>NN competition</div>
+                    </div>
+
+                    <div class="sg-module">
+                      <svg class="sg-mini-svg" viewBox="0 0 110 54" fill="none">
+                        <line x1="12" y1="44" x2="98" y2="44" stroke="#cbd7e8" stroke-width="1.2"/>
+                        <line x1="16" y1="46" x2="16" y2="8" stroke="#cbd7e8" stroke-width="1.2"/>
+                        <line x1="34" y1="34" x2="80" y2="16" stroke="#e56a2f" stroke-width="1.6" stroke-dasharray="3 2"/>
+                        <circle cx="34" cy="34" r="4.5" fill="#94a3b8"/>
+                        <circle cx="46" cy="37" r="4.5" fill="#94a3b8"/>
+                        <circle cx="80" cy="16" r="6" fill="#e56a2f"/>
+                        <text x="64" y="34" text-anchor="middle" font-size="8" font-weight="700" fill="#c2410c">d_spec</text>
+                      </svg>
+                      <div class="sg-mod-name">Laplacian Spectrum <em>L</em><sub>sym</sub></div>
+                      <div class="sg-mod-desc">Global separation <em>z<sub>i</sub></em></div>
+                    </div>
+                  </div>
+                </div>
+
+                <span class="p-arrow sg-arrow" aria-hidden="true">&#8594;</span>
+
+                <div class="sg-step">
+                  <div class="sg-step-box sg-verify-box">
+                    <svg class="p-icon icon-orange" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                      <path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/>
+                      <path d="M9 12l2 2 4-4"/>
+                    </svg>
+                    <div class="sg-step-title">Verify / Recover</div>
+                    <div class="sg-step-sub"><em>m<sub>t</sub></em> &amp; <em>d<sub>t</sub></em><sup>spec</sup> gate</div>
+                  </div>
+                </div>
+
+                <span class="p-arrow sg-arrow" aria-hidden="true">&#8594;</span>
+
+                <div class="sg-step">
+                  <div class="sg-step-box sg-out-box">
+                    <svg class="p-icon icon-green" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <circle cx="12" cy="12" r="9"/>
+                      <path d="M8.5 12.5l2.5 2.5 5-5.5"/>
+                    </svg>
+                    <div class="sg-step-title">Verified Box</div>
+                    <div class="sg-step-sub">Replayable trace</div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="p-tags p-tags-ours">
+                <span>Persistent memory (stable IDs)</span>
+                <span>Explicit competition</span>
+                <span>Spectral verification</span>
+                <span>Targeted recovery loop</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- View 2 & 3: Real-Case Visual Peeks -->
+          <div class="teaser-alt-media is-hidden" id="heroViewTrace">
+            <img src="assets/demo_dual_graph_spectral_trace.jpg" alt="Real dual-graph and normalized Laplacian spectral state anatomy on multi-step episodes" class="zoomable" />
+          </div>
+          <div class="teaser-alt-media is-hidden" id="heroViewCases">
+            <img src="assets/demo_refcoco_corrections.jpg" alt="Real RefCOCO, RefCOCO+, and RefCOCOg correction gallery across three frozen detectors" class="zoomable" />
+          </div>
+
+          <figcaption class="figure-caption">
+            <strong>Grounding paradigms.</strong> One-shot prediction and flat-state tool use leave compositional ambiguity implicit. SpecGround maintains persistent relation, candidate-affinity, and Laplacian spectral states for verified recovery and selection.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Abstract & Contributions -->
+    <section class="abstract-section">
+      <div class="container">
+        <div class="section-head-compact">
+          <span class="eyebrow">ABSTRACT</span>
+          <h2>Explicit candidate structure for training-free visual grounding.</h2>
+        </div>
+
+        <div class="abstract-box">
+          <p>
+            Referring expression comprehension (REC) is a core task in visual grounding. Most existing methods map an image&ndash;expression pair to a bounding box in a single pass, relying on extensive task-specific training to encode compositional constraints into model parameters. This design provides little control over intermediate reasoning and offers no explicit mechanism for error recovery. We present <strong>SpecGround</strong>, a training-free framework that turns visual grounding into a multi-step reasoning process with persistent candidate states. SpecGround builds a directed scene-relation graph to represent object relations and a symmetric candidate-affinity graph to capture the structure of competing candidates. Its spectral candidate model analyzes the normalized graph Laplacian to measure candidate separation and ambiguity. These spectral signals guide verification, additional perception, and recovery, while explicit deterministic operators filter and select the final target. SpecGround works directly with frozen open-vocabulary detectors without updating their parameters, achieving consistent gains across all eight RefCOCO-family splits (57,457 expressions) and RefSpatial-Expand-Bench while keeping every decision transparent and replayable.
+          </p>
+        </div>
+
+        <div class="contribution-strip">
+          <div class="contrib-card">
+            <span class="contrib-num">01</span>
+            <h3>Persistent Agentic Inference</h3>
+            <p>Separates schema-constrained semantic planning (frozen Qwen3.6-35B) from deterministic geometric execution, proposal memory, and state invariants.</p>
+          </div>
+          <div class="contrib-card">
+            <span class="contrib-num">02</span>
+            <h3>Dual-Graph &amp; Spectral State</h3>
+            <p>Pairs a directed scene-relation graph with a self-tuning candidate-affinity graph whose normalized Laplacian spectrum exposes global competition to the verifier.</p>
+          </div>
+          <div class="contrib-card">
+            <span class="contrib-num">03</span>
+            <h3>Verified Gains Across Backends</h3>
+            <p>Improves every frozen detector (Rex-Omni, GroundingDINO-T, YOLO-World) across all 8 RefCOCO splits and multi-step indoor/outdoor RefSpatial scenes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Method Section -->
+    <section class="method-section" id="method">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">METHOD</span>
+          <h2>Dual-graph reasoning and spectral verification in one loop.</h2>
+        </div>
+
+        <figure class="figure-card method-figure">
+          <div class="figure-media method-media">
+            <img src="assets/framework.jpg" alt="Inference architecture of SpecGround showing expression compiler, proposal memory, scene-relation graph, candidate-affinity graph, normalized Laplacian spectral model, and verified selection" class="zoomable" />
+          </div>
+          <figcaption class="figure-caption">
+            <strong>Inference architecture of SpecGround.</strong> The frozen controller compiles the expression into typed constraints, frozen detectors populate persistent proposal memory, and deterministic operators update both the directed scene-relation graph and symmetric candidate-affinity graph. The normalized Laplacian supplies spectral separation distances for verification and recovery as the active candidate set evolves.
+          </figcaption>
+        </figure>
+
+        <div class="method-cards">
+          <article class="method-card">
+            <div class="method-card-top">
+              <span class="node-pill blue-node">Scene-Relation Graph</span>
+              <span class="circle-num">&#9312;</span>
+            </div>
+            <h3>Typed Predicates &amp; Persistent Memory</h3>
+            <p>Proposals are merged into stable candidate IDs at IoU 0.75 with noisy-OR evidence accumulation. Directed spatial and relational operators filter, rank, and store reusable named candidate sets for rollback and trace inspection.</p>
+          </article>
+
+          <article class="method-card">
+            <div class="method-card-top">
+              <span class="node-pill green-node">Affinity &amp; Spectral Model</span>
+              <span class="circle-num">&#9313;</span>
+            </div>
+            <h3>Normalized Laplacian Embedding</h3>
+            <p>Over active candidates (capped at 40), a union-<em>k</em>NN affinity graph combines self-tuning geometry, appearance, state support, and duplicate overlap. Its symmetric normalized Laplacian <em>L</em><sub>sym</sub> produces sign- and rotation-invariant spectral distances <em>d</em><sub>t</sub><sup>spec</sup>.</p>
+          </article>
+
+          <article class="method-card">
+            <div class="method-card-top">
+              <span class="node-pill orange-node">Verification &amp; Recovery</span>
+              <span class="circle-num">&#9314;</span>
+            </div>
+            <h3>Anchor Preservation &amp; Targeted Actions</h3>
+            <p>Verified bootstrap states stop with zero controller calls. Under ambiguity, confidence-gated switching (0.68) and operator priors (0.60) preserve correct anchors while triggering proposal refreshes, attribute checks, or crop re-detection.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Benchmark Results Section -->
+    <section class="results-section" id="results">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">BENCHMARKS</span>
+          <h2>Consistent gains across three frozen perception backends.</h2>
+        </div>
+
+        <div class="results-shell">
+          <div class="tab-list" id="benchmarkTabs" role="tablist" aria-label="Benchmark views">
+            <button class="tab-btn active" role="tab" aria-selected="true" data-tab="refcoco">RefCOCO Family</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="paired">Weighted &amp; Paired</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="ablations">Ablations &amp; Controls</button>
+            <button class="tab-btn" role="tab" aria-selected="false" data-tab="splits">Split-Wise Outcomes</button>
+          </div>
+
+          <div class="tab-panel" id="benchmarkPanel">
+            <!-- Dynamically rendered by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cross-Dataset RefSpatial-Expand-Bench Section -->
+    <section class="real-section" id="refspatial">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">CROSS-DATASET EVALUATION</span>
+          <h2>Multi-step spatial reasoning on RefSpatial-Expand-Bench.</h2>
+        </div>
+
+        <div class="real-world-shell">
+          <div class="real-controls">
+            <div class="control-group">
+              <span class="control-label">Scene Split</span>
+              <div class="segmented" id="sceneControl" role="group" aria-label="Scene split filter">
+                <button class="seg-btn active" data-scene="overall">Overall (241)</button>
+                <button class="seg-btn" data-scene="indoor">Indoor (115)</button>
+                <button class="seg-btn" data-scene="outdoor">Outdoor (126)</button>
+              </div>
+            </div>
+
+            <div class="control-group">
+              <span class="control-label">Metric</span>
+              <div class="segmented" id="metricControl" role="group" aria-label="Metric filter">
+                <button class="seg-btn active" data-metric="all">Point-in-Mask Acc</button>
+                <button class="seg-btn" data-metric="valid">Valid-Output Hit Rate</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="real-content" id="refspatialContent">
+            <!-- Dynamically rendered by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Qualitative Demos & Quantitative Visuals Section -->
+    <section class="visual-section" id="visuals">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">QUALITATIVE DEMOS &amp; TRACE ANATOMY</span>
+          <h2>Inspecting real corrections, spectral states, and failure modes.</h2>
+        </div>
+
+        <div class="demo-shell">
+          <div class="demo-task-tabs" id="demoTabs" role="tablist" aria-label="Qualitative gallery switcher">
+            <button class="demo-tab active" data-demo="corrections" role="tab" aria-selected="true">
+              <span class="demo-idx">01</span>
+              <span class="demo-label">RefCOCO/+/g Corrections</span>
+            </button>
+            <button class="demo-tab" data-demo="spectral" role="tab" aria-selected="false">
+              <span class="demo-idx">02</span>
+              <span class="demo-label">Dual-Graph &amp; Spectral Trace</span>
+            </button>
+            <button class="demo-tab" data-demo="refspatial" role="tab" aria-selected="false">
+              <span class="demo-idx">03</span>
+              <span class="demo-label">RefSpatial Indoor &amp; Outdoor</span>
+            </button>
+            <button class="demo-tab" data-demo="failures" role="tab" aria-selected="false">
+              <span class="demo-idx">04</span>
+              <span class="demo-label">Failures &amp; Regressions</span>
+            </button>
+          </div>
+
+          <div class="demo-stage" id="demoStage">
+            <!-- Dynamically rendered by script.js -->
+          </div>
+
+          <div class="demo-toolbar" id="demoToolbar">
+            <!-- Dynamically rendered by script.js -->
+          </div>
+        </div>
+
+        <!-- Extended Quantitative Diagnostics -->
+        <div class="section-head visuals-subhead">
+          <span class="eyebrow">FULL-DATASET DIAGNOSTICS</span>
+          <h2>Heatmaps, IoU survival curves, and ablation Pareto analysis.</h2>
+        </div>
+
+        <div class="results-shell diag-shell">
+          <div class="tab-list" id="diagTabs" role="tablist" aria-label="Quantitative chart switcher">
+            <button class="tab-btn active" data-diag="heatmaps" role="tab" aria-selected="true">Multi-Metric Heatmaps</button>
+            <button class="tab-btn" data-diag="diagnostics" role="tab" aria-selected="false">Failure Modes &amp; IoU Shift</button>
+            <button class="tab-btn" data-diag="profiles" role="tab" aria-selected="false">Ablation Pareto &amp; Fast Path</button>
+          </div>
+          <div class="diag-panel" id="diagPanel">
+            <!-- Dynamically rendered by script.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BibTeX Citation Section -->
+    <section class="citation-section" id="citation">
+      <div class="container">
+        <div class="citation-card">
+          <div class="citation-head">
+            <div>
+              <span class="eyebrow">CITATION</span>
+              <h2>BibTeX</h2>
+            </div>
+            <button class="copy-btn" id="copyBibtex" type="button">Copy BibTeX</button>
+          </div>
+          <pre class="bibtex-pre"><code id="bibtexCode">@article{wang2026specground,
+  title   = {SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling},
+  author  = {Wang, Chujie and Ran, Can and Liu, Ruiqi and Ruan, Yuxiang and Pan, Yuhao and Lu, Longjun and Wu, Chenfei and Chen, Xi and He, Chu},
+  journal = {arXiv preprint},
+  year    = {2026}
+}</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark">SpecGround</span>
+        <p class="footer-sub">Training-Free Agentic Visual Grounding</p>
+      </div>
+      <div class="footer-meta">
+        <p class="footer-title">SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling</p>
+        <p class="footer-note">Built with lightweight vanilla HTML/CSS/JS for fast static hosting on GitHub Pages. Click any figure to inspect in full resolution.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Image Lightbox Modal -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Image preview">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image preview">&times;</button>
+    <img class="lightbox-img" id="lightboxImg" src="" alt="" />
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
