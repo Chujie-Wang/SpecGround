@@ -19,8 +19,8 @@
   <a href="https://chujie-wang.github.io/SpecGround/">
     <img src="https://img.shields.io/badge/Project-Page-1f6feb?style=flat-square&logo=githubpages&logoColor=white" alt="Project Page">
   </a>
-  <a href="#citation">
-    <img src="https://img.shields.io/badge/arXiv-Preprint-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv">
+  <a href="https://arxiv.org/abs/2612.33199">
+    <img src="https://img.shields.io/badge/arXiv-2612.33199-b31b1b?style=flat-square&logo=arxiv&logoColor=white" alt="arXiv">
   </a>
   <img src="https://img.shields.io/badge/Python-3.10+-3776ab?style=flat-square&logo=python&logoColor=white" alt="Python 3.10+">
 </p>
@@ -166,11 +166,14 @@ The aggregated outputs are saved to `outputs/runs/refcoco_matrix/matrix_summary.
 ## 📝 Citation
 
 ```bibtex
-@article{wang2026specground,
-  title   = {SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling},
-  author  = {Wang, Chujie and Ran, Can and Liu, Ruiqi and Ruan, Yuxiang and Pan, Yuhao and Lu, Longjun and Wu, Chenfei and Chen, Xi and He, Chu},
-  journal = {arXiv preprint},
-  year    = {2026}
+@misc{wang2026specgroundagenticvisualgrounding,
+      title={SpecGround: Agentic Visual Grounding via Dual-Graph Reasoning and Spectral Candidate Modeling},
+      author={Chujie Wang and Can Ran and Ruiqi Liu and Yuxiang Ruan and Yuhao Pan and Longjun Lu and Chenfei Wu and Xi Chen and Chu He},
+      year={2026},
+      eprint={2612.33199},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.33199},
 }
 ```
 
